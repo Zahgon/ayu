@@ -40,14 +40,7 @@ ADDITIONAL_PROJECTS = {  # set of additional projects to consider as plugins
 def _escape_rst(text: str) -> str:
     """Rudimentary attempt to escape special RST characters to appear as
     plain text."""
-    text = (
-        text.replace("*", "\\*")
-        .replace("<", "\\<")
-        .replace(">", "\\>")
-        .replace("`", "\\`")
-    )
-    text = re.sub(r"_\b", "", text)
-    return text
+    pass
 
 
 def _project_response_with_refresh(
@@ -57,10 +50,7 @@ def _project_response_with_refresh(
 
     force refresh in case of last serial mismatch
     """
-    response = session.get(f"https://pypi.org/pypi/{name}/json")
-    if int(response.headers.get("X-PyPI-Last-Serial", -1)) != last_serial:
-        response = session.get(f"https://pypi.org/pypi/{name}/json", refresh=True)
-    return response
+    pass
 
 
 def _get_session() -> CachedSession:

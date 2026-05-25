@@ -22,61 +22,13 @@ class EventDispatcher:
         self.data = ""
 
     # Handler
-    async def handler(self, websocket):
-        while True:
-            try:
-                msg = await websocket.recv()
-            except ConnectionClosedOK:
-                break
 
-            if self.event_handler:
-                event = Event.deserialize(msg)
-                event_type = event.event_type
-                event_payload = event.event_payload
-                match event_type:
-                    case EventType.COLLECTION:
-                        handlers = self.event_handler[EventType.COLLECTION]
-                    case EventType.OUTCOME:
-                        handlers = self.event_handler[EventType.OUTCOME]
-                    case EventType.REPORT:
-                        handlers = self.event_handler[EventType.REPORT]
-                    case EventType.SCHEDULED:
-                        handlers = self.event_handler[EventType.SCHEDULED]
-                    case EventType.COVERAGE:
-                        handlers = self.event_handler[EventType.COVERAGE]
-                    case EventType.PLUGIN:
-                        handlers = self.event_handler[EventType.PLUGIN]
-                    case EventType.OPTIONS:
-                        handlers = self.event_handler[EventType.OPTIONS]
-                    case EventType.DEBUG:
-                        handlers = self.event_handler[EventType.DEBUG]
 
-            if handlers:
-                for handler in handlers:
-                    handler(event_payload)
-
-            self.data = msg
-
-    def register_handler(self, event_type: EventType, handler: Callable):
-        self.event_handler[event_type].append(handler)
-
-    def unregister_handler(self, event_type: EventType):
-        # with asyncio.Lock():
-        self.event_handler.pop(event_type)
 
     # Start Websocket Server
-    async def start(self):
-        await self.start_socket_server()
 
     # Stop Websocket Server
-    async def stop(self):
-        await asyncio.get_running_loop().create_future()
 
-    async def start_socket_server(self):
-        self.server = await serve(
-            self.handler, self.host, self.port, max_size=MAX_EVENT_SIZE
-        )
-        await self.server.wait_closed()
 
     def get_data(self):
         return self.data

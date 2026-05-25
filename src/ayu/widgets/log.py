@@ -3,12 +3,7 @@ from textual.widgets import Log, Label
 
 
 class LogViewer(Center):
-    def on_mount(self):
-        self.display = False
 
-    def compose(self):
-        yield LogLabel("[bold]Log Output[/]")
-        yield OutputLog(highlight=True)
 
 
 class LogLabel(Label):

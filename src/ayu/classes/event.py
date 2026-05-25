@@ -15,7 +15,3 @@ class Event:
             {"type": self.event_type, "payload": self.event_payload}, indent=4
         )
 
-    @classmethod
-    def deserialize(cls, json_str: str) -> Event:
-        event_dict = json.loads(json_str)
-        return cls(event_type=event_dict["type"], event_payload=event_dict["payload"])
